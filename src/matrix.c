@@ -31,16 +31,6 @@ int set_val(int val, int row, int col, struct Matrix *mx) {
     assert(row < mx->rows && row >= 0);
     assert(col < mx->cols && col >= 0);
 
-    if (row > mx->rows - 1 || row < 0) {
-        printf("Error: row index %d out of range 0 - %d", row, mx->rows);
-        return -1;
-    }
-
-    if (col > mx->cols - 1 || col < 0) {
-        printf("Error: col index %d out of range 0 - %d", col, mx->cols);
-        return -1;
-    }
-
     int row_trans = row * mx->cols;
     int index = row_trans + col;
     mx->data[index] = val;
