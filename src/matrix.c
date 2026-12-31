@@ -86,16 +86,17 @@ struct Matrix multiply_matrix(const struct Matrix *mx1, const struct Matrix *mx2
     }
 
     // 3x2 * 2x4 = 3x4
-    // resulting_rows = mx1.rows
-    // resulting_cols = mx2.cols
-    int total = rows * cols;
-    int res = 1;
-    for (int i = 0; i < total; i++) {
-        for (int j = 0; j < mx1->cols; j++) {
+    for (int i = 0; i < mx1->rows; ++i) {
+        for (int j = 0; j < mx2->cols; ++j) {
+            float sum = 0.0f;
+
+            for (int k = 0; k < mx1->cols; ++k) {
+                float a = mx1->data[i * mx1->cols + k];   // A[i, k]
+                float b = mx2->data[k * mx2->cols + j];   // B[k, j]
+                sum += a * b;
+            }
+            result_mx.data[i * result_mx.cols + j] = sum; // C[i, j]
         }
-        result_mx.data[i];
     }
-
-
-
+    return result_mx;
 };
